@@ -38,7 +38,9 @@ A conexão é direta entre os aparelhos (WebRTC), com o servidor público gratui
 
 ## Imagens
 
-As imagens são geradas no Nano Banana a partir de `docs/IMAGENS.md` (prompts, proporções e nomes de arquivo). Basta colocar os JPGs em `public/img/` com o nome indicado: o jogo troca os quadros provisórios pelas fotos sozinho. Cada push na `main` publica o site de novo.
+As imagens foram geradas no Nano Banana a partir de `docs/IMAGENS.md` (prompts, proporções e nomes de arquivo) e ficam em `public/img/`. Para trocar uma imagem, basta substituir o JPG com o mesmo nome; se faltar alguma, o jogo mostra um quadro provisório com a descrição. Cada push na `main` publica o site de novo.
+
+A `cam_borrada.jpg` é a versão tremida (a que aparece no celular), feita a partir da foto original; a original, com o emblema do carro suavizado, é a `cam_borrada_nitida.jpg`, que o laboratório revela quando a foto é tratada.
 
 ## Estrutura
 

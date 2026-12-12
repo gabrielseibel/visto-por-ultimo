@@ -37,7 +37,15 @@ function FotoLab({ s }: { s: GameState }) {
           id="cam_borrada"
           class="lab-img"
           style={{
-            filter: `blur(${((100 - s2) / 100) * 9}px) contrast(${(done ? 72 : contrast) / 50}) brightness(${(done ? 70 : expo) / 50})`,
+            filter: `blur(${((100 - s2) / 100) * 5}px) contrast(${(done ? 72 : contrast) / 50}) brightness(${(done ? 70 : expo) / 50})`,
+          }}
+        />
+        <Img
+          id="cam_borrada_nitida"
+          class="lab-img lab-sharp"
+          style={{
+            opacity: ok || done ? 1 : Math.max(0, (score - 55) / 45) * 0.75,
+            filter: `contrast(${(done ? 72 : contrast) / 50}) brightness(${(done ? 70 : expo) / 50})`,
           }}
         />
         {(ok || done) && (

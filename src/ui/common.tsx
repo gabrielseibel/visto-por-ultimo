@@ -32,32 +32,22 @@ const loaded = new Map<string, boolean>();
 export function Img(props: { id: string; class?: string; alt?: string; style?: any; onClick?: () => void; fit?: 'cover' | 'contain' }) {
   const { id } = props;
   const spec = imageById[id];
-  const [ok, setOk] = useState<boolean | null>(loaded.get(id) ?? null);
-  const src = `img/${id}.jpg`;
-  useEffect(() => {
-    if (loaded.has(id)) {
-      setOk(loaded.get(id)!);
-      return;
-    }
-    const im = new Image();
-    im.onload = () => {
-      loaded.set(id, true);
-      setOk(true);
-    };
-    im.onerror = () => {
-      loaded.set(id, false);
-      setOk(false);
-    };
-    im.src = src;
-  }, [id]);
-  if (ok) {
+  const [failed, setFailed] = useState<boolean>(loaded.get(id) === false);
+  useEffect(() => setFailed(loaded.get(id) === false), [id]);
+  if (!failed) {
     return (
       <img
-        src={src}
+        src={`img/${id}.jpg`}
         alt={props.alt ?? spec?.desc ?? ''}
         class={'img ' + (props.class ?? '')}
         style={{ objectFit: props.fit ?? 'cover', ...(props.style ?? {}) }}
         onClick={props.onClick}
+        onLoad={() => loaded.set(id, true)}
+        onError={() => {
+          loaded.set(id, false);
+          setFailed(true);
+        }}
+        decoding="async"
         draggable={false}
       />
     );
