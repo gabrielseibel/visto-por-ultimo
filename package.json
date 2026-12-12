@@ -1,0 +1,25 @@
+{
+  "name": "visto-por-ultimo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "solver": "esbuild scripts/solver.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/solver.mjs --log-level=warning && node node_modules/.cache/solver.mjs",
+    "prompts": "esbuild scripts/prompts.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/prompts.mjs --log-level=warning && node node_modules/.cache/prompts.mjs"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/qrcode": "^1.5.6",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.5",
+    "preact": "^10.29.8",
+    "qrcode": "^1.5.4"
+  }
+}
