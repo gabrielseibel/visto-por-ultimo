@@ -238,7 +238,7 @@ a { color: inherit; }
 .mural-actions { display: flex; gap: 6px; }
 .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; padding: 18px; }
 .mural.compact .board { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 12px; }
-.card-ev { position: relative; background: var(--paper); color: var(--paper-ink); border-radius: 4px; padding: 16px 12px 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.35); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; gap: 6px; border-top: 5px solid #999; }
+.card-ev { position: relative; background: var(--paper); color: var(--paper-ink); border-radius: 0 0 4px 4px; padding: 16px 12px 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.35); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; gap: 6px; border-top: 5px solid #999; }
 .card-ev:hover { box-shadow: 0 10px 22px rgba(0,0,0,0.45); }
 .card-ev.sel { outline: 3px solid var(--red); box-shadow: 0 0 0 6px rgba(214,58,47,0.3), 0 10px 22px rgba(0,0,0,0.5); }
 .card-ev.k-pessoa { border-top-color: #c0392b; }
